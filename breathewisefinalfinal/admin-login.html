@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BreatheWise - Admin Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .login-container {
+      background: rgba(15, 15, 25, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      border-radius: 24px;
+      padding: 48px;
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      z-index: 10;
+      box-shadow:
+        0 0 40px rgba(0, 255, 136, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .logo-text {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00ff88 0%, #00ffaa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    }
+
+    .login-subtitle {
+      color: #a0a0a0;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .form-input {
+      background: rgba(25, 25, 35, 0.8);
+      border: 1px solid rgba(0, 255, 136, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      color: #ffffff;
+      font-size: 16px;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: #00ff88;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+      background: rgba(25, 25, 35, 0.9);
+    }
+
+    .form-input::placeholder {
+      color: #666;
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .checkbox-input {
+      width: 18px;
+      height: 18px;
+      accent-color: #00ff88;
+      cursor: pointer;
+    }
+
+    .checkbox-label {
+      color: #a0a0a0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .register-link {
+      color: #00ff88;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .register-link:hover {
+      color: #00ffaa;
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+
+    .login-button {
+      background: linear-gradient(135deg, #00ff88 0%, #00ffaa 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      color: #0a0a0a;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 8px;
+    }
+
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+    }
+
+    .login-button:active {
+      transform: translateY(0);
+    }
+
+    .login-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 24px 0;
+      position: relative;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(0, 255, 136, 0.2);
+      z-index: 1;
+    }
+
+    .divider span {
+      background: rgba(15, 15, 25, 0.95);
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .back-link a {
+      color: #00ff88;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-link a:hover {
+      color: #00ffaa;
+      text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    }
+
+    .error-message {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      padding: 12px;
+      color: #fca5a5;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .success-message {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 8px;
+      padding: 12px;
+      color: #86efac;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(10, 10, 10, 0.3);
+      border-radius: 50%;
+      border-top-color: #00ff88;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive design */
+    @media (max-width: 480px) {
+      .login-container {
+        margin: 20px;
+        padding: 32px 24px;
+      }
+
+      .logo-text {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <div class="logo-container">
+        <h1 class="logo-text">BreatheWise</h1>
+      </div>
+      <p class="login-subtitle">Administrator Access</p>
+    </div>
+
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+
+    <form class="login-form" id="adminLoginForm">
+      <div class="form-group">
+        <label class="form-label" for="adminUsername">Username</label>
+        <input
+          type="text"
+          id="adminUsername"
+          name="username"
+          class="form-input"
+          placeholder="Enter your admin username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="adminPassword">Password</label>
+        <input
+          type="password"
+          id="adminPassword"
+          name="password"
+          class="form-input"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <div class="form-options">
+        <label class="checkbox-group">
+          <input type="checkbox" id="rememberMe" name="remember" class="checkbox-input" />
+          <span class="checkbox-label">Remember me</span>
+        </label>
+        <a href="admin-register.html" class="register-link">Don't have an account? Register here</a>
+      </div>
+
+      <button type="submit" class="login-button" id="loginButton">
+        <span id="buttonText">Sign In</span>
+      </button>
+    </form>
+
+    <div class="divider">
+      <span>or</span>
+    </div>
+
+    <div class="back-link">
+      <a href="login.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Main Login
+      </a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const loginForm = document.getElementById('adminLoginForm');
+      const loginButton = document.getElementById('loginButton');
+      const buttonText = document.getElementById('buttonText');
+      const errorMessage = document.getElementById('errorMessage');
+      const successMessage = document.getElementById('successMessage');
+      const adminUsername = document.getElementById('adminUsername');
+      const adminPassword = document.getElementById('adminPassword');
+
+      // Admin credentials are validated server-side via API
+
+      function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.style.display = 'block';
+        successMessage.style.display = 'none';
+      }
+
+      function showSuccess(message) {
+        successMessage.textContent = message;
+        successMessage.style.display = 'block';
+        errorMessage.style.display = 'none';
+      }
+
+      function hideMessages() {
+        errorMessage.style.display = 'none';
+        successMessage.style.display = 'none';
+      }
+
+      function setLoading(isLoading) {
+        loginButton.disabled = isLoading;
+        if (isLoading) {
+          buttonText.innerHTML = '<span class="spinner"></span>Signing in...';
+        } else {
+          buttonText.textContent = 'Sign In';
+        }
+      }
+
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        hideMessages();
+        setLoading(true);
+
+        const username = adminUsername.value.trim();
+        const password = adminPassword.value;
+
+        // Basic client-side validation
+        if (!username || !password) {
+          showError('Please fill in all fields');
+          setLoading(false);
+          return;
+        }
+
+        // Check if page is accessed via file:// protocol
+        if (window.location.protocol === 'file:') {
+          showError('Please access this page through localhost (http://localhost/admin-login.html) to enable login functionality. Opening as a file prevents database connections.');
+          setLoading(false);
+          return;
+        }
+
+        // Call the admin login API
+        fetch('api/admin-login.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            username: username,
+            password: password
+          })
+        })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.json();
+        })
+        .then(data => {
+          console.log('Login response:', data); // Debug log
+          if (data.success) {
+            showSuccess('Login successful! Redirecting...');
+
+            // Store admin session data
+            localStorage.setItem('user', JSON.stringify(data.user));
+
+            // Redirect to admin dashboard after success message
+            setTimeout(() => {
+              window.location.href = 'admindashboard.html';
+            }, 1500);
+          } else {
+            showError(data.message || 'Invalid email or password');
+            setLoading(false);
+          }
+        })
+        .catch(error => {
+          console.error('Login error:', error);
+          showError('Login failed. Please ensure you are accessing this page through localhost and that XAMPP is running.');
+          setLoading(false);
+        });
+      });
+
+      // Real-time validation
+      adminUsername.addEventListener('input', function() {
+        if (this.value.length > 0) {
+          this.style.borderColor = 'rgba(0, 255, 136, 0.2)';
+        }
+      });
+
+      adminPassword.addEventListener('input', function() {
+        if (this.value.length > 0) {
+          this.style.borderColor = 'rgba(0, 255, 136, 0.2)';
+        }
+      });
+
+      // Remember me functionality
+      const rememberMe = document.getElementById('rememberMe');
+      const rememberedUsername = localStorage.getItem('rememberedUsername');
+      if (rememberedUsername) {
+        adminUsername.value = rememberedUsername;
+        rememberMe.checked = true;
+      }
+
+      rememberMe.addEventListener('change', function() {
+        if (this.checked) {
+          localStorage.setItem('rememberedUsername', adminUsername.value);
+        } else {
+          localStorage.removeItem('rememberedUsername');
+        }
+      });
+
+
+    });
+  </script>
+</body>
+</html>
